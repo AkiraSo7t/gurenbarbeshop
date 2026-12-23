@@ -1,3 +1,4 @@
+// Kaisson Lopes | GitHub: https://github.com/AkiraSo7t
 function initSite() {
   initSmoothScroll();
   initHeroTitleAnimation();

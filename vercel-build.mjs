@@ -21,6 +21,7 @@ await writeFile(backend + '/.vc-config.json', JSON.stringify({
 }));
 await writeFile(backend + '/request.js', `import { createApp } from './server/app.js';
 import { connectDatabase } from './server/database.js';
+import { provisionStaff } from './server/provision-staff.js';
 
 let appPromise;
 export default async function handle(req, res) {
@@ -37,7 +38,15 @@ export default async function handle(req, res) {
     process.env.NODE_ENV = 'production';
     const uri = process.env.MONGODB_URI;
     if (!uri || !(uri.startsWith('mongodb+srv://') || uri.startsWith('mongodb://'))) throw new Error();
-    appPromise ??= connectDatabase(uri).then(({ db }) => createApp(db));
+    appPromise ??= connectDatabase(uri).then(async ({ client, db }) => {
+      try {
+        await provisionStaff(db);
+        return createApp(db);
+      } catch (error) {
+        await client.close();
+        throw error;
+      }
+    });
     const app = await appPromise;
     app(req, res);
   } catch {
