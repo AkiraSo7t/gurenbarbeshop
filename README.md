@@ -6,14 +6,8 @@ Este projeto usa Node.js, Express e MongoDB local. As páginas e a API são entr
 
 Use Node.js 22.9 ou superior e mantenha o MongoDB local em execução.
 
-Na pasta do projeto:
-
-    npm install
-    npm start
-
-Abra http://127.0.0.1:3000. Para reiniciar automaticamente ao editar o servidor, use npm run dev.
-
-O padrão é mongodb://127.0.0.1:27017/guren. Para mudar porta, endereço ou banco, use o .env da raiz. Use o .env da raiz como arquivo principal e consulte server/.env.example para a lista de variáveis. O server/.env existente continua aceito como configuração legada, com prioridade para o .env da raiz. O arquivo .env é privado e está no .gitignore.
+## Link — Veja o Site
+Aqui a o link para ver o Site funcionado via Vercel: https://gurenbarbeshop.vercel.app/Landpage/index.html
 
 ## Contas
 
