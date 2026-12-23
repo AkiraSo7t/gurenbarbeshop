@@ -7,7 +7,7 @@ Este projeto usa Node.js, Express e MongoDB local. As páginas e a API são entr
 Use Node.js 22.9 ou superior e mantenha o MongoDB local em execução.
 
 ## Link — Veja o Site
-Aqui a o link para ver o Site funcionado via Vercel: https://gurenbarbeshop.vercel.app/Landpage/index.html
+Aqui a o link para ver o Site funcionado via Vercel: https://gurenbarbeshop.vercel.app/Landpage/
 
 ## Contas
 
