@@ -106,17 +106,3 @@ Para receber eventos com a página fechada, configure o webhook do Sandbox com a
 
 Quando o resultado da criação de uma cobrança é incerto, o servidor procura a referência no Asaas antes de prosseguir. Se ela permanecer sem identificação ou o QR expirar, verifique a cobrança no painel Sandbox antes de emitir outra. Uma cobrança vencida ainda pode ser liquidada pelo Asaas. A administração dessa situação fica no painel do Asaas.
 
-## Testes
-
-    npm test
-
-Os testes usam o MongoDB em 127.0.0.1:27017 e criam um banco guren_test_ com nome aleatório. Somente esse banco é removido ao terminar.
-
-Para usar Cloudflare Tunnel no mesmo computador, mantenha HOST=127.0.0.1 e
-configure CLOUDFLARE_ORIGIN com a origem HTTPS pública, sem caminho. Preserve
-o cabeçalho Host original na configuração do túnel. O servidor só confia no
-IP e no protocolo do Cloudflare quando o salto é local e o Host coincide com
-a origem informada. Ao trocar o endereço de um túnel temporário, atualize essa
-variável e reinicie o Express. O acesso direto pelo endereço local usa HTTP.
-Cookies da origem HTTPS recebem Secure. O Pix permanece no Asaas Sandbox,
-inclusive quando NODE_ENV=production. Não publique a conexão do MongoDB.
