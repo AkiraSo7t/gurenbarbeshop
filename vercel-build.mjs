@@ -60,7 +60,7 @@ export default async function handle(req, res) {
 await writeFile(output + '/config.json', JSON.stringify({
   version: 3,
   routes: [
-    { src: '^/$', status: 302, headers: { Location: '/Landpage/index.html' } },
+    { src: '^/$', status: 308, headers: { Location: '/Landpage/' } },
     { handle: 'filesystem' },
     { src: '^(/(?:api|webhooks|User|Barbeiro|Administrador)(?:/.*)?)$', dest: '/guren?__guren_path=$1' }
   ]
